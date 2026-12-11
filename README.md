@@ -133,6 +133,7 @@ I = stereo/mono * f * i * t
 
 Задание №8
 ```python
+from itertools import *
 c = 0
 for x in product("АЕКНТЦ", repeat=5):
     c += 1
@@ -463,11 +464,14 @@ var d := n.Divisors[1:^1].Where(x -> (x mod 10 = 7) and (x <> 7));
 var d := n.Divisors[1:^1].Where(x -> x.IsPrime);
 # ровно одна цифра 5 в самом делителе 
 var d := n.Divisors.Where(x -> x.ToString.CountOf('5') = 1);
-
+# проверка на полиндром
+m.ToString = m.ToString[::-1]
 # И простые множители, почти тоже самое
 var d := n.Factorize;
 # два простых множителя, где каждый собержит цифру 5
 if (d.Count = 2) and d.All(x -> x.ToString.CountOf('5') = 1) then
+# количество простых различных множителей
+d.Distinct.Count
 
 # Маска
 # from fnmatch import *
