@@ -237,56 +237,42 @@ for x in range(1, 2031):
 ```python
 # Самое простое с x и y
 for A in range(0, 1000):
-    flag = True
-    for x in range(0, 1000):
-        for y in range(0, 1000):
-            F = (x > A) or (y > A) or (x + 2*y < 80)
-            if not F:
-                flag = False
-                break
-        if not flag:
-            break
-    if flag:
+    if all(
+        (x > A) or (y > A) or (x + 2*y < 80)
+        for x in range(0, 100)
+        for y in range(0, 100)
+    ):
         print(A)
 
-# С отрезками
-arr = []
-P = range(17, 54 + 1)
-Q = range(37, 83 + 1)
-for left in range (10, 90):
-    for right in range(left, 90):
-        A = range(left, right + 1)
-        flag = True
-        for x in range(10, 90):
-            F = (x in P) <= (((x in Q) and (x not in A)) <= (x not in P))
-            if F == 0:
-                flag = False
-                break
-        if flag:
-            arr.append([right - left, left, right])
-print(min(arr))
+# С отрезками. С шагом 0.5, чтобы учитывать все точки
+B = range(290 * 2, 750 * 2 + 1)
+C = range(135 * 2, 675 * 2 + 1)
+l = []
+for a in range(130, 760):
+    for b in range(a, 760):
+        A = range(a * 2, b * 2 + 1)
+        if all(
+            ((x not in B) and (x in C))<=(((x not in A) and (x in C))<=(x in B))
+            for x in range(760 * 2)
+        ):
+            l.append(b - a)
+print(min(l))
 
 # С делителями 
 for A in range(1, 1000):
-    flag = True
-    for x in range(1, 100_000):
-        F = ((x % 2 == 0) <= (x % 3 != 0)) or (x + A >= 100)
-        if not F:
-            flag = False
-            break
-    if flag == True:
-        print(A)
-        
+    if all(
+        (x % A == 0) <= (x % 20 == 0)
+        for x in range(1, 10000)
+    ):
+        print(A)
+
 # Неотрицательно
-for A in range(1000):
-    flag = True
-    for x in range(0, 100_000):
-        F = (x & 29 != 0) <= ((x & 17 == 0) <= (x & A != 0))
-        if F == 0:
-            flag = False
-            break
-    if flag == True:
-        print(A)
+for A in range(0, 1000):
+    if all(
+        (x & 25 != 0) <= ((x & 17 == 0) <= (x & A != 0))
+        for x in range(0, 10000)
+    ):
+        print(A)
 ```
 
 Задание №16
