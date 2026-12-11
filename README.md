@@ -17,7 +17,7 @@ def f():
 for x1, x2, x3 in product([0, 1], repeat=3):
     t = ((), (), ())
     if len(t) == len(set(t)):
-        for p in permutations('xywz', r=4):
+        for p in permutations('xywz'):
             if all(f(**dict(zip(p, line))) == line[-1] for line in t):
                 print(*p)
 ```
@@ -54,15 +54,58 @@ for n in range(1, 100):
         break
 
 # Полезные строковые операции:
-# s = bin(n)[2:].zfill(8)
-# a = "12345"
-# print(a[::-1])
-# print(a[2:])
-# print(sum(map(int, a)))
+s = bin(n)[2:].zfill(8) # дополняем слева нулями до 8 разрядов
+print(a[::-1]) # переворот строки
+print(sum(map(int, a))) # сумма цифр строки
+
+# Перевод в троичную 
+def to_3(n):
+    if n == 0:
+        return '0'
+    s = ''
+    while n > 0:
+        s = str(n%3) + s
+        n //= 3
+    return s
+# Не забываем про перевод
+r = int(s, 3)
 ```
 
 Задание №6
 ```python
+# Шаблон на Pascal
+
+###
+uses Turtle;
+down;
+loop 6 do
+begin Forw(33); TurnRight(90); Forw(20); TurnRight(90);
+end;
+up;
+Forw(3);TurnRight(90); Forw(9); TurnLeft(90);
+down;
+loop 6 do
+begin Forw(24); TurnRight(90); Forw(25); TurnRight(90);
+end;
+
+# Шаблон на Кумире
+использовать Черепаха
+алг
+нач
+  опустить хвост
+  нц 2 раз
+    вперед(5)
+    вправо(90)
+    вперед(7)
+    вправо(90)
+  кц
+  поднять хвост
+кон
+# Например сами стороны 11 x 24 
+# Точки включая границы 12 x 25
+# Точки не включая границы 10 x 23
+
+# Шаблон на python
 from turtle import *
 tracer(0)
 screensize(1000, 1000)
@@ -114,15 +157,8 @@ print(count_lines)
 ```
 
 Задание №10
-```python
-from ipaddress import ip_network
-
-net = ip_network("122.131.8.0/255.255.252.0", False)
-print("Адрес сети:", net[0])
-print("Широковещательный:", net[-1])
-print("Наименьший присваемый:", net[1])
-print("Наибольший присваемый:", net[-2])
-# bin_ip = bin(int(ip))[2:].zfill(32)
+```
+Тут просто поиск иголки в стоге сена
 ```
 
 Задание №11
@@ -150,13 +186,15 @@ I = k * i
 
 Задание №13
 ```python
-def f(s, e):
-    if s > e or s == 6 or s == 12:
-        return 0
-    if s == e:
-        return 1
-    return f(s + 1, e) + f(s * 2, e) + f(s + 3, e)
-print(f(3, 16))
+from ipaddress import ip_network
+
+net = ip_network("122.131.8.0/255.255.252.0", 0)
+print("Наименьший присваемый:", net[1])
+print("Адрес сети:", net[0])
+print("Широковещательный:", net[-1])
+print("Наибольший присваемый:", net[-2])
+
+print(bin(int(net[0])).count("1")) # кол-во единиц в дв записи
 ```
 
 Задание №14
@@ -299,7 +337,7 @@ print(len(pairs), max(pairs))
 
 # Полезные штучки 
 count_5 = len([c for c in arr[i:i+3] if c % 5 == 0])
-if count_5 == 1 # 
+if count_5 == 1 # считаем кол-во чисел, кратных 5
 ```
 
 Задание №18
@@ -326,16 +364,16 @@ print('20', [s for s in range(1, 26) if not f(s, 1) and f(s, 3)])
 print('21', [s for s in range(1, 26) if not f(s, 2) and f(s, 4)])
 
 #Две кучи камней
-def f2(a, b, m):
+def f(a, b, m):
     if a * b >= 63:
         return m % 2 == 0
     if m == 0:
         return 0
-    h = [f2(a + 1, b, m - 1), f2(a, b + 1, m - 1), f2(a * 2, b, m - 1), f2(a, b * 2, m - 1)]
+    h = [f(a+1, b, m-1), f(a, b+1, m-1), f(a*2, b, m-1), f(a, b*2, m-1)]
     return any(h) if m % 2 != 0 else all(h)  # только в 19 при неудачном комментируем весь if
-print('19', [s for s in range(1, 32) if f2(2, s, 2)])
-print('20', [s for s in range(1, 32) if not f2(2, s, 1) and f2(2, s, 3)])
-print('21', [s for s in range(1, 32) if not f2(2, s, 2) and f2(2, s, 4)])
+print('19', [s for s in range(1, 32) if f(2, s, 2)])
+print('20', [s for s in range(1, 32) if not f(2, s, 1) and f(2, s, 3)])
+print('21', [s for s in range(1, 32) if not f(2, s, 2) and f(2, s, 4)])
 ```
 
 Задание №22
@@ -351,9 +389,85 @@ print('21', [s for s in range(1, 32) if not f2(2, s, 2) and f2(2, s, 4)])
 
 ```
 
+Задание №23
+```python
+def f(s, e):
+    if s > e or s == 6 or s == 12:
+        return 0
+    if s == e:
+        return 1
+    return f(s + 1, e) + f(s * 2, e) + f(s + 3, e)
+print(f(3, 16))
+```
+
+Задание №24
+```python
+# Регулярки
+from re import finditer
+f = open("bolsdX6Ni.txt")
+s = f.readline().strip()
+
+reg = r'(LMN|MN|N|)(KLMN)+(KLM|KL|K)?' 
+res = []
+
+for c in finditer(reg, s):
+    res.append([len(c[0]), c[0]]) # если пересекаются отрезки, то пишем c[1]
+print(max(res))
+
+# если пересекаются, то регулярку оборачиваем в
+# (?=(регулярка)) 
+# reg = r'(?=(--([^-]*----){3}[^-]*(--)?))'
+
+
+# file = open("4scJBAUuh.txt")
+# s = file.readline().strip()
+# count = 0
+# max_count = 0
+# for i in range(len(s) - 1):
+#     if s[i:i+2] == "ad" or s[i:i+2] == "da":
+#         count = 0
+#     else:
+#         count += 1
+#         max_count = max(count, max_count)
+# print(max_count + 1)
+# Не проходит через вершину 
+
+```
+
 Задание №25
 ```python
-# Делители
+# Делители на Pascal
+
+###
+uses School;
+var k := 0;
+var n: int64 := 700000;
+while k < 5 do
+begin
+  n += 1;
+  var d := n.Divisors[1: ^1];
+  if d.Any then
+  begin
+    var m := d.Min + d.Max;
+    if m mod 10 = 4 then
+    begin
+      Println(n, m);
+      k += 1;
+    end;
+  end;
+end;
+
+# оканчивается на 7 и не 7
+var d := n.Divisors[1:^1].Where(x -> (x mod 10 = 7) and (x <> 7));
+# делители простые 
+var d := n.Divisors[1:^1].Where(x -> x.IsPrime);
+# ровно одна цифра 5 в самом делителе 
+var d := n.Divisors.Where(x -> x.ToString.CountOf('5') = 1);
+
+# И простые множители, почти тоже самое
+var d := n.Factorize;
+# два простых множителя, где каждый собержит цифру 5
+if (d.Count = 2) and d.All(x -> x.ToString.CountOf('5') = 1) then
 
 # Маска
 # from fnmatch import *
